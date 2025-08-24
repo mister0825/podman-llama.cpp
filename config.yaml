@@ -1,0 +1,18 @@
+models:
+  "Jan-v1-4B-Q8_0.gguf":
+    proxy: "http://127.0.0.1:8000"
+    cmd: |
+       /app/llama-server --model /models/Jan-v1-4B-Q8_0.gguf --port 8000 --host 0.0.0.0 -n 8192 -ngl 37 -fa
+    env:
+      - "LLAMA_SET_ROWS=1"
+    filters:
+      strip_params: "temperature, top_p, top_k"
+
+  "Qwen3-14B-Q4_K_M.gguf":
+    proxy: "http://127.0.0.1:8000"
+    cmd: |
+       /app/llama-server --model /models/Qwen3-14B-Q4_K_M.gguf --port 8000 --host 0.0.0.0 -n 8192 -ngl 41 -fa
+    env:
+      - "LLAMA_SET_ROWS=1"
+    filters:
+      strip_params: "temperature, top_p, top_k"
