@@ -1,0 +1,10 @@
+======================================
+llama-cpp / llama-swap with Open WebUI
+======================================
+
+podman pod create -p 3000:8080 -p 9000:9292 llama-cpp
+
+podman run -d --pod llama-cpp --name llama-swap --replace -v ~/.config/llama-swap/config.yaml:/config.yaml -v ~/.cache/huggingface/local/models:/models --stop-signal=SIGKILL \ 
+--device nvidia.com/gpu=all --security-opt=label=disable --hooks-dir=/etc/containers/oci/hooks.d/ ghcr.io/mostlygeek/llama-swap:cuda --listen 0.0.0.0:9292 --config /config.yaml
+
+podman run -d --pod llama-cpp --name open-webui_lcp -e WEBUI_AUTH=false --replace --restart=always -v open-webui_vllm:/app/backend/data ghcr.io/open-webui/open-webui:main
